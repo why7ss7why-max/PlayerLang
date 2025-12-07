@@ -1,0 +1,14 @@
+name: PlayerLang
+version: '1.0-SNAPSHOT'
+main: org.darklands.playerLang.PlayerLang
+api-version: '1.21'
+prefix: PlayerLang
+load: STARTUP
+authors: [ uuun ]
+description: Plugin for Lang players
+website: https://civworld.ru
+commands:
+  lang:
+    description: Change your language
+    usage: /<command> <language>
+    aliases: [language, setlang]
