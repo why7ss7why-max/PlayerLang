@@ -6,6 +6,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.darklands.playerLang.lang.Language;
+import org.darklands.playerLang.manager.LanguageManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
@@ -13,6 +14,12 @@ import java.util.Locale;
 import static org.darklands.playerLang.util.Utils.*;
 
 public class LangCommand implements CommandExecutor {
+    private final LanguageManager languageManager;
+
+    public LangCommand(LanguageManager languageManager) {
+        this.languageManager = languageManager;
+    }
+
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NotNull [] args) {
         if(!(sender instanceof Player player)){
@@ -28,9 +35,9 @@ public class LangCommand implements CommandExecutor {
         Locale locale = player.locale();
 
         switch(args[0].toLowerCase()){
-            case "ru" -> setLanguage("ru", player);
-            case "en" -> setLanguage("en", player);
-            case "ge" -> setLanguage("ge", player);
+            case "ru" -> languageManager.setLanguage("ru", player);
+            case "en" -> languageManager.setLanguage("en", player);
+            case "ge" -> languageManager.setLanguage("ge", player);
             default -> {
                 Language lang = getLangByLocale(locale);
 
